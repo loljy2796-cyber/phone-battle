@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>PHONE BATTLE ⚔️</title>
+<style>
+:root{--bg:#0b1120;--panel:#121d30;--panel2:#192840;--text:#f4f7fb;--muted:#9aabc2;--gold:#facc15;--blue:#60a5fa;--green:#34d399;--line:#293951}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#172b48 0,#0b1120 48%);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:28px 16px 22px;text-align:center;border-bottom:1px solid var(--line)}h1{margin:0;font-size:clamp(30px,7vw,48px);letter-spacing:2px}h1 span{color:var(--gold)}header p{color:var(--muted);margin:7px 0 0}.wrap{max-width:960px;margin:auto;padding:18px 14px 50px}
+.panel{background:linear-gradient(145deg,#142239,#101a2b);border:1px solid var(--line);border-radius:18px;padding:17px;margin-bottom:15px;box-shadow:0 12px 35px #0003}
+h2{font-size:19px;margin:0 0 14px}.fighters{display:grid;grid-template-columns:1fr 1fr;gap:12px}.fighter{background:#0b1526;border:1px solid var(--line);border-radius:15px;padding:13px;min-width:0}.fighter h3{text-align:center;margin:0 0 12px;color:var(--gold)}
+label{display:block;color:var(--muted);font-size:12px;margin:10px 0 5px}select,input{width:100%;padding:12px;border-radius:10px;border:1px solid #344861;background:#0b1526;color:white;font:inherit;min-width:0}
+button{border:0;border-radius:12px;padding:13px 17px;background:linear-gradient(90deg,#eab308,#f97316);color:#171717;font-weight:850;font-size:15px;cursor:pointer;width:100%;margin-top:15px}button.secondary{background:#20334e;color:white;border:1px solid #3a506d}
+.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.mode{padding:10px;border:1px solid var(--line);background:#0b1526;color:var(--text);border-radius:10px;text-align:center;cursor:pointer}.mode.active{border-color:var(--gold);background:#44360e}
+.result{display:none}.score{display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:center}.score div{background:#0b1526;padding:14px;border-radius:12px}.score strong{font-size:25px;display:block}.winner{text-align:center;color:var(--green);font-size:23px;font-weight:900;margin:15px 0 5px}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:11px 7px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.tile{padding:14px;border-radius:13px;background:#0b1526;border:1px solid var(--line)}.tile b{display:block;margin-bottom:5px}.muted{color:var(--muted);font-size:12px}.brandlist{display:flex;flex-wrap:wrap;gap:7px}.brand{background:#1b2b43;border:1px solid #304660;padding:7px 10px;border-radius:30px;font-size:12px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:10px}
+@media(max-width:520px){.fighters{grid-template-columns:1fr}.modes{grid-template-columns:repeat(2,1fr)}.wrap{padding:14px 10px 35px}}
+</style>
+</head>
+<body>
+<header><h1>⚔️ PHONE <span>BATTLE</span></h1><p>LA ARENA DEFINITIVA DE SMARTPHONES</p></header>
+<main class="wrap">
+<section class="panel">
+<h2>🥊 Elige tus combatientes</h2>
+<div class="fighters">
+<div class="fighter"><h3>📱 TELÉFONO 1</h3><label>Marca</label><select id="brand1"></select><label>Modelo</label><input id="phone1" placeholder="Ej. iPhone 17 Pro"></div>
+<div class="fighter"><h3>📱 TELÉFONO 2</h3><label>Marca</label><select id="brand2"></select><label>Modelo</label><input id="phone2" placeholder="Ej. Galaxy S25 Ultra"></div>
+</div>
+<label>Tipo de batalla</label><div class="modes" id="modes">
+<div class="mode active" data-mode="Completa">⚔️ Completa</div><div class="mode" data-mode="AnTuTu">🚀 AnTuTu</div><div class="mode" data-mode="Gaming">🎮 Gaming</div><div class="mode" data-mode="Cámara">📸 Cámara</div><div class="mode" data-mode="Batería">🔋 Batería</div><div class="mode" data-mode="Pantalla">🖥️ Pantalla</div>
+</div>
+<button id="fight">⚔️ INICIAR PHONE BATTLE</button>
+<p class="muted">La comparación se prepara con los modelos que escribas. Verifica las fichas y pruebas reales antes de tomar una decisión.</p>
+</section>
+<section class="panel result" id="result">
+<h2>🏆 Resultado de la batalla</h2><div class="score"><div><span id="name1">Teléfono 1</span><strong id="score1">—</strong><span class="muted">puntos</span></div><div><span id="name2">Teléfono 2</span><strong id="score2">—</strong><span class="muted">puntos</span></div></div>
+<div class="winner" id="winner"></div><p class="muted" id="disclaimer"></p>
+<button class="secondary" id="save">📜 Guardar en historial</button>
+</section>
+<section class="panel"><h2>🌍 Marcas disponibles</h2><div class="brandlist" id="brandlist"></div></section>
+<section class="panel"><h2>📊 Ranking y herramientas</h2><div class="grid">
+<div class="tile"><b>🚀 AnTuTu</b><span class="muted">Consulta puntuaciones de benchmark.</span></div>
+<div class="tile"><b>🎮 Gaming</b><span class="muted">Compara potencia y estabilidad.</span></div>
+<div class="tile"><b>📸 Cámaras</b><span class="muted">Sensores, zoom y vídeo.</span></div>
+<div class="tile"><b>🔋 Batería</b><span class="muted">Capacidad y velocidad de carga.</span></div>
+<div class="tile"><b>🏆 Torneos</b><span class="muted">Organiza llaves de 8 teléfonos.</span></div>
+<div class="tile"><b>💰 Precios</b><span class="muted">Compara precios de tu región.</span></div>
+</div></section>
+<section class="panel"><h2>📜 Historial de batallas</h2><div id="history" class="muted">Todavía no hay batallas guardadas.</div><button class="secondary" id="clear">Borrar historial</button></section>
+<footer>PHONE BATTLE · Demo web · No inventa puntuaciones oficiales de AnTuTu.</footer>
+</main>
+<script>
+const brands=["Apple","Samsung","Xiaomi","Redmi","POCO","HONOR","OnePlus","Motorola","Huawei","Google Pixel","OPPO","Vivo","Realme","Nothing","Infinix","Tecno","Sony","ASUS","ZTE","Lenovo"];
+for(const id of ["brand1","brand2"]){const s=document.getElementById(id);brands.forEach(b=>{let o=document.createElement("option");o.value=b;o.textContent=b;s.append(o)});}
+document.getElementById("brandlist").innerHTML=brands.map(b=>`<span class="brand">${b}</span>`).join("");
+let mode="Completa",last=null;
+document.querySelectorAll(".mode").forEach(el=>el.addEventListener("click",()=>{document.querySelectorAll(".mode").forEach(x=>x.classList.remove("active"));el.classList.add("active");mode=el.dataset.mode;}));
+document.getElementById("fight").addEventListener("click",()=>{
+ const a=document.getElementById("phone1").value.trim(),b=document.getElementById("phone2").value.trim();
+ if(!a||!b){alert("Escribe los dos modelos para comenzar la batalla.");return;}
+ const n1=document.getElementById("brand1").value+" "+a,n2=document.getElementById("brand2").value+" "+b;
+ last={n1,n2,mode};
+ document.getElementById("name1").textContent=n1;document.getElementById("name2").textContent=n2;
+ document.getElementById("score1").textContent="Por verificar";document.getElementById("score2").textContent="Por verificar";
+ document.getElementById("winner").textContent="⚖️ Falta consultar datos verificables";
+ document.getElementById("disclaimer").textContent="Esta demo no asigna un ganador ni inventa especificaciones. Añade una fuente fiable de pruebas y fichas técnicas para comparar resultados reales.";
+ document.getElementById("result").style.display="block";document.getElementById("result").scrollIntoView({behavior:"smooth"});
+});
+function renderHistory(){let h=[];try{h=JSON.parse(localStorage.getItem("pb-history")||"[]")}catch(e){};document.getElementById("history").innerHTML=h.length?h.map(x=>`<p>⚔️ ${escapeHtml(x.n1)} vs ${escapeHtml(x.n2)} · ${escapeHtml(x.mode)}</p>`).join(""):"Todavía no hay batallas guardadas."}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+document.getElementById("save").onclick=()=>{if(!last)return;let h=[];try{h=JSON.parse(localStorage.getItem("pb-history")||"[]")}catch(e){};h.unshift(last);localStorage.setItem("pb-history",JSON.stringify(h.slice(0,30)));renderHistory();alert("Batalla guardada en este dispositivo.");};
+document.getElementById("clear").onclick=()=>{localStorage.removeItem("pb-history");renderHistory();};renderHistory();
+</script>
+</body></html>
