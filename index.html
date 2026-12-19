@@ -2,76 +2,132 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#101827">
-<title>PHONE BATTLE ⚔️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PHONE BATTLE 5.0</title>
 <style>
-:root{--bg:#0b1120;--panel:#121d30;--panel2:#192840;--text:#f4f7fb;--muted:#9aabc2;--gold:#facc15;--blue:#60a5fa;--green:#34d399;--line:#293951}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#172b48 0,#0b1120 48%);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
-header{padding:28px 16px 22px;text-align:center;border-bottom:1px solid var(--line)}h1{margin:0;font-size:clamp(30px,7vw,48px);letter-spacing:2px}h1 span{color:var(--gold)}header p{color:var(--muted);margin:7px 0 0}.wrap{max-width:960px;margin:auto;padding:18px 14px 50px}
-.panel{background:linear-gradient(145deg,#142239,#101a2b);border:1px solid var(--line);border-radius:18px;padding:17px;margin-bottom:15px;box-shadow:0 12px 35px #0003}
-h2{font-size:19px;margin:0 0 14px}.fighters{display:grid;grid-template-columns:1fr 1fr;gap:12px}.fighter{background:#0b1526;border:1px solid var(--line);border-radius:15px;padding:13px;min-width:0}.fighter h3{text-align:center;margin:0 0 12px;color:var(--gold)}
-label{display:block;color:var(--muted);font-size:12px;margin:10px 0 5px}select,input{width:100%;padding:12px;border-radius:10px;border:1px solid #344861;background:#0b1526;color:white;font:inherit;min-width:0}
-button{border:0;border-radius:12px;padding:13px 17px;background:linear-gradient(90deg,#eab308,#f97316);color:#171717;font-weight:850;font-size:15px;cursor:pointer;width:100%;margin-top:15px}button.secondary{background:#20334e;color:white;border:1px solid #3a506d}
-.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.mode{padding:10px;border:1px solid var(--line);background:#0b1526;color:var(--text);border-radius:10px;text-align:center;cursor:pointer}.mode.active{border-color:var(--gold);background:#44360e}
-.result{display:none}.score{display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:center}.score div{background:#0b1526;padding:14px;border-radius:12px}.score strong{font-size:25px;display:block}.winner{text-align:center;color:var(--green);font-size:23px;font-weight:900;margin:15px 0 5px}
-table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:11px 7px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.tile{padding:14px;border-radius:13px;background:#0b1526;border:1px solid var(--line)}.tile b{display:block;margin-bottom:5px}.muted{color:var(--muted);font-size:12px}.brandlist{display:flex;flex-wrap:wrap;gap:7px}.brand{background:#1b2b43;border:1px solid #304660;padding:7px 10px;border-radius:30px;font-size:12px}
-footer{text-align:center;color:var(--muted);font-size:12px;padding:10px}
-@media(max-width:520px){.fighters{grid-template-columns:1fr}.modes{grid-template-columns:repeat(2,1fr)}.wrap{padding:14px 10px 35px}}
+:root{--bg:#080d18;--panel:#111b2c;--panel2:#17243a;--gold:#f6c453;--text:#f5f7fb;--muted:#9ba9bd;--line:#293850;--green:#65d6a0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -20%,#203451 0,transparent 45%),var(--bg);color:var(--text);font-family:Inter,system-ui,Arial,sans-serif;min-height:100vh}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px clamp(16px,4vw,54px);border-bottom:1px solid var(--line);background:#080d18dd;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
+.logo{font-weight:950;letter-spacing:1.5px;font-size:20px}.logo span{color:var(--gold)}
+.settings{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.settings label{font-size:11px;color:var(--muted);display:block;margin:0 0 4px 2px}
+select,input{background:#0b1423;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:11px 12px;font:inherit;min-width:0}
+.settings select{padding:8px 10px;font-size:13px}
+main{max-width:1100px;margin:0 auto;padding:38px 20px 70px}
+.screen{display:none}.screen.active{display:block}
+.hero{text-align:center;padding:46px 0 34px}.eyebrow{color:var(--gold);font-weight:800;letter-spacing:3px;font-size:12px}
+h1{font-size:clamp(36px,7vw,68px);line-height:1.02;margin:14px 0}h1 span{color:var(--gold)}
+.subtitle{color:var(--muted);max-width:620px;margin:0 auto;line-height:1.6}
+.menu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:850px;margin:28px auto}
+.menu-card{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:22px;padding:28px;text-align:left;cursor:pointer;transition:.2s;min-height:220px}
+.menu-card:hover{transform:translateY(-4px);border-color:var(--gold)}.menu-icon{font-size:34px}.menu-card h2{margin:17px 0 8px}.menu-card p{color:var(--muted);line-height:1.5;margin:0}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;margin-top:18px}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.topline h2{margin:0}
+button{border:0;border-radius:11px;padding:12px 17px;font-weight:800;cursor:pointer;background:var(--gold);color:#17130a}
+button.secondary{background:#22324a;color:var(--text);border:1px solid var(--line)}
+button:hover{filter:brightness(1.08)}.back{margin-bottom:18px}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.field{display:flex;flex-direction:column;gap:7px}.field label{font-size:13px;color:var(--muted)}.field select,.field input{width:100%}
+.phone-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
+.phone-card{background:#0c1626;border:1px solid var(--line);border-radius:14px;padding:16px}.phone-card h3{margin:0 0 12px}
+.result-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
+.result{background:#0c1626;border:1px solid var(--line);border-radius:14px;padding:17px}.result strong{font-size:18px}.result p{color:var(--muted);margin:8px 0 0;line-height:1.5}
+.winner{border-color:var(--green)}.tag{display:inline-block;color:var(--green);font-size:11px;font-weight:900;letter-spacing:1px;margin-bottom:8px}
+.note{color:var(--muted);font-size:12px;line-height:1.5;margin-top:14px}
+.recommend-result{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center}.price{color:var(--gold);font-weight:900;font-size:22px}
+footer{text-align:center;color:#718198;font-size:12px;padding:25px}
+@media(max-width:650px){header{align-items:flex-start;flex-direction:column}.menu-grid,.form-grid,.phone-grid,.result-grid{grid-template-columns:1fr}.hero{padding-top:32px}.recommend-result{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<header><h1>⚔️ PHONE <span>BATTLE</span></h1><p>LA ARENA DEFINITIVA DE SMARTPHONES</p></header>
-<main class="wrap">
-<section class="panel">
-<h2>🥊 Elige tus combatientes</h2>
-<div class="fighters">
-<div class="fighter"><h3>📱 TELÉFONO 1</h3><label>Marca</label><select id="brand1"></select><label>Modelo</label><input id="phone1" placeholder="Ej. iPhone 17 Pro"></div>
-<div class="fighter"><h3>📱 TELÉFONO 2</h3><label>Marca</label><select id="brand2"></select><label>Modelo</label><input id="phone2" placeholder="Ej. Galaxy S25 Ultra"></div>
-</div>
-<label>Tipo de batalla</label><div class="modes" id="modes">
-<div class="mode active" data-mode="Completa">⚔️ Completa</div><div class="mode" data-mode="AnTuTu">🚀 AnTuTu</div><div class="mode" data-mode="Gaming">🎮 Gaming</div><div class="mode" data-mode="Cámara">📸 Cámara</div><div class="mode" data-mode="Batería">🔋 Batería</div><div class="mode" data-mode="Pantalla">🖥️ Pantalla</div>
-</div>
-<button id="fight">⚔️ INICIAR PHONE BATTLE</button>
-<p class="muted">La comparación se prepara con los modelos que escribas. Verifica las fichas y pruebas reales antes de tomar una decisión.</p>
+<header>
+  <div class="logo">PHONE <span>BATTLE</span> <small style="color:#718198;font-size:10px">5.0</small></div>
+  <div class="settings">
+    <div><label for="language" data-i18n="language">IDIOMA</label><select id="language"><option value="es">Español</option><option value="en">English</option><option value="pt">Português</option></select></div>
+    <div><label for="country" data-i18n="country">PAÍS / MONEDA</label><select id="country">
+      <option value="BO">Bolivia · BOB (Bs)</option><option value="AR">Argentina · ARS ($)</option><option value="BR">Brasil · BRL (R$)</option><option value="CL">Chile · CLP ($)</option><option value="CO">Colombia · COP ($)</option><option value="MX">México · MXN ($)</option><option value="PE">Perú · PEN (S/)</option><option value="US">Estados Unidos · USD ($)</option><option value="ES">España · EUR (€)</option><option value="GB">Reino Unido · GBP (£)</option><option value="JP">Japón · JPY (¥)</option>
+    </select></div>
+  </div>
+</header>
+<main>
+<section id="home" class="screen active">
+  <div class="hero"><div class="eyebrow">ELIGE TU PRÓXIMO CAMPEÓN</div><h1>PHONE <span>BATTLE</span></h1><p class="subtitle" data-i18n="intro">Compara teléfonos cara a cara o encuentra uno que encaje con tu presupuesto.</p></div>
+  <div class="menu-grid">
+    <div class="menu-card" onclick="showScreen('battle')"><div class="menu-icon">⚔️</div><h2 data-i18n="battleTitle">Competir teléfonos</h2><p data-i18n="battleDesc">Enfrenta dos celulares y revisa sus características lado a lado.</p></div>
+    <div class="menu-card" onclick="showScreen('finder')"><div class="menu-icon">📱</div><h2 data-i18n="finderTitle">Recomendar teléfono</h2><p data-i18n="finderDesc">Indica cuánto quieres gastar y encuentra opciones dentro de tu presupuesto.</p></div>
+  </div>
 </section>
-<section class="panel result" id="result">
-<h2>🏆 Resultado de la batalla</h2><div class="score"><div><span id="name1">Teléfono 1</span><strong id="score1">—</strong><span class="muted">puntos</span></div><div><span id="name2">Teléfono 2</span><strong id="score2">—</strong><span class="muted">puntos</span></div></div>
-<div class="winner" id="winner"></div><p class="muted" id="disclaimer"></p>
-<button class="secondary" id="save">📜 Guardar en historial</button>
+
+<section id="battle" class="screen">
+  <button class="secondary back" onclick="showScreen('home')" data-i18n="back">← Menú principal</button>
+  <div class="topline"><h2 data-i18n="battleTitle">Competir teléfonos</h2><span class="eyebrow">PHONE VS PHONE</span></div>
+  <div class="panel">
+    <div class="form-grid">
+      <div class="field"><label data-i18n="phone1">Teléfono 1</label><select id="phone1"></select></div>
+      <div class="field"><label data-i18n="phone2">Teléfono 2</label><select id="phone2"></select></div>
+    </div>
+    <button style="margin-top:18px" onclick="comparePhones()" data-i18n="compare">COMPARAR</button>
+    <div id="battleOutput"></div>
+  </div>
 </section>
-<section class="panel"><h2>🌍 Marcas disponibles</h2><div class="brandlist" id="brandlist"></div></section>
-<section class="panel"><h2>📊 Ranking y herramientas</h2><div class="grid">
-<div class="tile"><b>🚀 AnTuTu</b><span class="muted">Consulta puntuaciones de benchmark.</span></div>
-<div class="tile"><b>🎮 Gaming</b><span class="muted">Compara potencia y estabilidad.</span></div>
-<div class="tile"><b>📸 Cámaras</b><span class="muted">Sensores, zoom y vídeo.</span></div>
-<div class="tile"><b>🔋 Batería</b><span class="muted">Capacidad y velocidad de carga.</span></div>
-<div class="tile"><b>🏆 Torneos</b><span class="muted">Organiza llaves de 8 teléfonos.</span></div>
-<div class="tile"><b>💰 Precios</b><span class="muted">Compara precios de tu región.</span></div>
-</div></section>
-<section class="panel"><h2>📜 Historial de batallas</h2><div id="history" class="muted">Todavía no hay batallas guardadas.</div><button class="secondary" id="clear">Borrar historial</button></section>
-<footer>PHONE BATTLE · Demo web · No inventa puntuaciones oficiales de AnTuTu.</footer>
+
+<section id="finder" class="screen">
+  <button class="secondary back" onclick="showScreen('home')" data-i18n="back">← Menú principal</button>
+  <div class="topline"><h2 data-i18n="finderTitle">Recomendar teléfono</h2><span class="eyebrow">SMART FINDER</span></div>
+  <div class="panel">
+    <div class="form-grid">
+      <div class="field"><label data-i18n="budget">Tu presupuesto</label><input id="budget" type="number" min="1" placeholder="Ej. 2500"></div>
+      <div class="field"><label data-i18n="priority">¿Qué te importa más?</label><select id="priority"><option value="balanced" data-i18n="balanced">Un poco de todo</option><option value="camera" data-i18n="camera">Cámara</option><option value="gaming" data-i18n="gaming">Juegos / rendimiento</option><option value="battery" data-i18n="battery">Batería</option></select></div>
+    </div>
+    <p class="note" id="currencyHint">Moneda: BOB (Bs). Los precios son referenciales y debes verificarlos en tiendas de tu país.</p>
+    <button onclick="recommend()" data-i18n="find">BUSCAR MI TELÉFONO</button>
+    <div id="finderOutput"></div>
+  </div>
+</section>
 </main>
+<footer>PHONE BATTLE 5.0 · <span data-i18n="footer">Compara con cabeza, compra con calma.</span></footer>
 <script>
-const brands=["Apple","Samsung","Xiaomi","Redmi","POCO","HONOR","OnePlus","Motorola","Huawei","Google Pixel","OPPO","Vivo","Realme","Nothing","Infinix","Tecno","Sony","ASUS","ZTE","Lenovo"];
-for(const id of ["brand1","brand2"]){const s=document.getElementById(id);brands.forEach(b=>{let o=document.createElement("option");o.value=b;o.textContent=b;s.append(o)});}
-document.getElementById("brandlist").innerHTML=brands.map(b=>`<span class="brand">${b}</span>`).join("");
-let mode="Completa",last=null;
-document.querySelectorAll(".mode").forEach(el=>el.addEventListener("click",()=>{document.querySelectorAll(".mode").forEach(x=>x.classList.remove("active"));el.classList.add("active");mode=el.dataset.mode;}));
-document.getElementById("fight").addEventListener("click",()=>{
- const a=document.getElementById("phone1").value.trim(),b=document.getElementById("phone2").value.trim();
- if(!a||!b){alert("Escribe los dos modelos para comenzar la batalla.");return;}
- const n1=document.getElementById("brand1").value+" "+a,n2=document.getElementById("brand2").value+" "+b;
- last={n1,n2,mode};
- document.getElementById("name1").textContent=n1;document.getElementById("name2").textContent=n2;
- document.getElementById("score1").textContent="Por verificar";document.getElementById("score2").textContent="Por verificar";
- document.getElementById("winner").textContent="⚖️ Falta consultar datos verificables";
- document.getElementById("disclaimer").textContent="Esta demo no asigna un ganador ni inventa especificaciones. Añade una fuente fiable de pruebas y fichas técnicas para comparar resultados reales.";
- document.getElementById("result").style.display="block";document.getElementById("result").scrollIntoView({behavior:"smooth"});
-});
-function renderHistory(){let h=[];try{h=JSON.parse(localStorage.getItem("pb-history")||"[]")}catch(e){};document.getElementById("history").innerHTML=h.length?h.map(x=>`<p>⚔️ ${escapeHtml(x.n1)} vs ${escapeHtml(x.n2)} · ${escapeHtml(x.mode)}</p>`).join(""):"Todavía no hay batallas guardadas."}
-function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-document.getElementById("save").onclick=()=>{if(!last)return;let h=[];try{h=JSON.parse(localStorage.getItem("pb-history")||"[]")}catch(e){};h.unshift(last);localStorage.setItem("pb-history",JSON.stringify(h.slice(0,30)));renderHistory();alert("Batalla guardada en este dispositivo.");};
-document.getElementById("clear").onclick=()=>{localStorage.removeItem("pb-history");renderHistory();};renderHistory();
+const phones=[
+{name:"Samsung Galaxy A15",price:1250,camera:50,gaming:5,battery:5000,chip:"Helio G99",screen:"6.5” AMOLED 90 Hz"},
+{name:"Xiaomi Redmi Note 13",price:1550,camera:108,gaming:6,battery:5000,chip:"Snapdragon 685",screen:"6.67” AMOLED 120 Hz"},
+{name:"Samsung Galaxy A35",price:2600,camera:50,gaming:7,battery:5000,chip:"Exynos 1380",screen:"6.6” AMOLED 120 Hz"},
+{name:"POCO X6 Pro",price:3100,camera:64,gaming:10,battery:5000,chip:"Dimensity 8300 Ultra",screen:"6.67” AMOLED 120 Hz"},
+{name:"iPhone 13",price:3900,camera:12,gaming:9,battery:3227,chip:"Apple A15 Bionic",screen:"6.1” OLED"},
+{name:"Samsung Galaxy S24 FE",price:5200,camera:50,gaming:9,battery:4700,chip:"Exynos 2400e",screen:"6.7” AMOLED 120 Hz"}
+];
+const currencies={BO:["BOB","Bs"],AR:["ARS","$"],BR:["BRL","R$"],CL:["CLP","$"],CO:["COP","$"],MX:["MXN","$"],PE:["PEN","S/"],US:["USD","$"],ES:["EUR","€"],GB:["GBP","£"],JP:["JPY","¥"]};
+const rates={BO:1,AR:1.0,BR:1.0,CL:1.0,CO:1.0,MX:1.0,PE:1.0,US:1.0,ES:1.0,GB:1.0,JP:1.0};
+let currentCountry="BO",language="es";
+const translations={
+es:{language:"IDIOMA",country:"PAÍS / MONEDA",intro:"Compara teléfonos cara a cara o encuentra uno que encaje con tu presupuesto.",battleTitle:"Competir teléfonos",battleDesc:"Enfrenta dos celulares y revisa sus características lado a lado.",finderTitle:"Recomendar teléfono",finderDesc:"Indica cuánto quieres gastar y encuentra opciones dentro de tu presupuesto.",back:"← Menú principal",phone1:"Teléfono 1",phone2:"Teléfono 2",compare:"COMPARAR",budget:"Tu presupuesto",priority:"¿Qué te importa más?",balanced:"Un poco de todo",camera:"Cámara",gaming:"Juegos / rendimiento",battery:"Batería",find:"BUSCAR MI TELÉFONO",footer:"Compara con cabeza, compra con calma.",specs:"Características",chip:"Procesador",screen:"Pantalla",batterySpec:"Batería",cameraSpec:"Cámara principal",noWinner:"No hay un ganador absoluto: depende de lo que más valores.",noMatch:"No encontré modelos de esta lista dentro de ese presupuesto.",priceNote:"Precio referencial",winner:"MEJOR PUNTAJE EN ESTA CATEGORÍA",currency:"Moneda"},
+en:{language:"LANGUAGE",country:"COUNTRY / CURRENCY",intro:"Compare phones side by side or find one that fits your budget.",battleTitle:"Phone battle",battleDesc:"Put two phones head to head and compare their specs.",finderTitle:"Recommend a phone",finderDesc:"Enter your budget and find phones within your range.",back:"← Main menu",phone1:"Phone 1",phone2:"Phone 2",compare:"COMPARE",budget:"Your budget",priority:"What matters most?",balanced:"A bit of everything",camera:"Camera",gaming:"Gaming / performance",battery:"Battery",find:"FIND MY PHONE",footer:"Compare wisely, buy calmly.",specs:"Specifications",chip:"Processor",screen:"Display",batterySpec:"Battery",cameraSpec:"Main camera",noWinner:"There is no absolute winner: it depends on what matters to you.",noMatch:"No phones in this list fit that budget.",priceNote:"Estimated price",winner:"TOP SCORE IN THIS CATEGORY",currency:"Currency"},
+pt:{language:"IDIOMA",country:"PAÍS / MOEDA",intro:"Compare celulares lado a lado ou encontre um que caiba no seu orçamento.",battleTitle:"Competir celulares",battleDesc:"Coloque dois celulares frente a frente e compare as características.",finderTitle:"Recomendar celular",finderDesc:"Informe seu orçamento e encontre opções dentro dele.",back:"← Menu principal",phone1:"Celular 1",phone2:"Celular 2",compare:"COMPARAR",budget:"Seu orçamento",priority:"O que é mais importante?",balanced:"Um pouco de tudo",camera:"Câmera",gaming:"Jogos / desempenho",battery:"Bateria",find:"ENCONTRAR MEU CELULAR",footer:"Compare com atenção, compre com calma.",specs:"Características",chip:"Processador",screen:"Tela",batterySpec:"Bateria",cameraSpec:"Câmera principal",noWinner:"Não existe um vencedor absoluto: depende do que você valoriza.",noMatch:"Não encontrei modelos desta lista dentro desse orçamento.",priceNote:"Preço estimado",winner:"MELHOR PONTUAÇÃO NESTA CATEGORIA",currency:"Moeda"}
+};
+function t(k){return translations[language][k]||k}
+function showScreen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active')}
+function money(value){const [code,symbol]=currencies[currentCountry];return symbol+" "+Math.round(value).toLocaleString(language==='en'?'en-US':'es-BO')+" "+code}
+function updateCurrency(){const [code,symbol]=currencies[currentCountry];document.getElementById('currencyHint').textContent=t('currency')+": "+code+" ("+symbol+"). "+t('priceNote')+"; verifica el precio en tiendas locales."}
+function fillPhones(){['phone1','phone2'].forEach(id=>{document.getElementById(id).innerHTML=phones.map((p,i)=>`<option value="${i}">${p.name}</option>`).join('')});document.getElementById('phone2').value="1"}
+function comparePhones(){
+ const a=phones[+document.getElementById('phone1').value],b=phones[+document.getElementById('phone2').value];
+ const out=document.getElementById('battleOutput');
+ if(a===b){out.innerHTML='<p class="note">Elige dos modelos distintos.</p>';return}
+ const card=(p)=>`<div class="result"><strong>${p.name}</strong><p>${t('chip')}: ${p.chip}</p><p>${t('screen')}: ${p.screen}</p><p>${t('cameraSpec')}: ${p.camera} MP</p><p>${t('batterySpec')}: ${p.battery} mAh</p><p>${t('priceNote')}: ${money(p.price)}</p></div>`;
+ out.innerHTML=`<h3>${t('specs')}</h3><div class="result-grid">${card(a)}${card(b)}</div><p class="note">${t('noWinner')} Los datos y precios pueden variar según la versión y el mercado.</p>`;
+}
+function recommend(){
+ const amount=Number(document.getElementById('budget').value),priority=document.getElementById('priority').value,out=document.getElementById('finderOutput');
+ if(!amount||amount<=0){out.innerHTML='<p class="note">Escribe un presupuesto válido.</p>';return}
+ const affordable=phones.filter(p=>p.price<=amount).sort((a,b)=>{
+  const score=p=>priority==='camera'?p.camera:priority==='gaming'?p.gaming:priority==='battery'?p.battery/500:p.camera/20+p.gaming+p.battery/1000;
+  return score(b)-score(a)
+ });
+ if(!affordable.length){out.innerHTML=`<p class="note">${t('noMatch')}</p>`;return}
+ const p=affordable[0];
+ out.innerHTML=`<div class="panel recommend-result"><div><span class="tag">${t('winner')}</span><h3>${p.name}</h3><p>${t('chip')}: ${p.chip} · ${t('cameraSpec')}: ${p.camera} MP · ${t('batterySpec')}: ${p.battery} mAh</p><p class="note">${t('priceNote')}: ${money(p.price)}</p></div><div class="price">${money(p.price)}</div></div><p class="note">Recomendación basada en una lista limitada de modelos y precios de referencia. Confirma disponibilidad y precio antes de comprar.</p>`;
+}
+document.getElementById('language').addEventListener('change',e=>{language=e.target.value;document.documentElement.lang=language;document.querySelectorAll('[data-i18n]').forEach(el=>el.textContent=t(el.dataset.i18n));updateCurrency()});
+document.getElementById('country').addEventListener('change',e=>{currentCountry=e.target.value;updateCurrency()});
+fillPhones();updateCurrency();
 </script>
-</body></html>
+</body>
+ </html>
